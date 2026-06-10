@@ -1,0 +1,106 @@
+# =========================================================
+# Terraform
+# =========================================================
+
+# Рабочая директория Terraform с провайдерами и модулями
+**/.terraform/
+
+# Локальный state.
+*.tfstate
+*.tfstate.*
+
+# Локальные переменные. 
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Исключение: пример переменных можно хранить в Git
+!*.tfvars.example
+!terraform.tfvars.example
+!**/terraform.tfvars.example
+
+# Планы Terraform
+*.tfplan
+*.plan
+plan.out
+
+# Логи аварий Terraform
+crash.log
+crash.*.log
+
+# Override-файлы обычно локальные
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Локальный backend config
+backend.hcl
+backend*.hcl
+
+# CLI config Terraform
+.terraformrc
+terraform.rc
+
+# Lock-файл можно коммитить для воспроизводимости версий провайдеров.
+# .terraform.lock.hcl
+
+
+# =========================================================
+# Yandex Cloud / service account keys
+# =========================================================
+
+# JSON-ключи сервисных аккаунтов
+*authorized_key*.json
+*yc-sa-key*.json
+*service-account*.json
+*sa-key*.json
+key.json
+
+# Локальные файлы с env-переменными
+.env
+.env.*
+!.env.example
+
+
+# =========================================================
+# SSH keys
+# =========================================================
+
+# Приватные SSH-ключи нельзя коммитить
+*.pem
+*.key
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Публичные ключи
+*.pub
+
+
+# =========================================================
+# Ansible
+# =========================================================
+
+# Retry-файлы Ansible
+*.retry
+
+
+# Vault password-файлы и локальные секреты Ansible
+.vault_pass
+.vault-password
+vault_pass.txt
+ansible-vault-password.txt
+
+# =========================================================
+# OS / IDE
+# =========================================================
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

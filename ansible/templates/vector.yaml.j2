@@ -1,0 +1,24 @@
+sources:
+  demo_logs:
+    type: demo_logs
+    format: json
+    interval: 1
+
+transforms:
+  normalize_for_clickhouse:
+    type: remap
+    inputs:
+      - demo_logs
+    source: |
+      .message = encode_json(.)
+
+sinks:
+  clickhouse:
+    type: clickhouse
+    inputs:
+      - normalize_for_clickhouse
+    endpoint: "http://{{ hostvars[groups['clickhouse'][0]].private_ip }}:{{ clickhouse_http_port }}"
+    database: "{{ clickhouse_database }}"
+    table: "{{ clickhouse_table }}"
+    skip_unknown_fields: true
+    compression: gzip

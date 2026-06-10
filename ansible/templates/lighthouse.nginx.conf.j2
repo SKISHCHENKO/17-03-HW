@@ -1,0 +1,22 @@
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    server_name _;
+    root {{ lighthouse_root }};
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Прокси до ClickHouse нужен, потому что браузер открывает LightHouse по публичному IP,
+    # а ClickHouse слушает приватный IP внутри VPC.
+    location /clickhouse/ {
+        proxy_pass http://{{ hostvars[groups['clickhouse'][0]].private_ip }}:{{ clickhouse_http_port }}/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_read_timeout 300s;
+    }
+}
